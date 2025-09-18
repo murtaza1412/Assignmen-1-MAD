@@ -1,0 +1,187 @@
+1: 
+ 
+import 'package:flutter/material.dart'; 
+ 
+void main() { 
+  runApp(const MyApp()); 
+}  
+class MyApp extends StatelessWidget {   const MyApp({super.key}); 
+ 
+  @override 
+  Widget build(BuildContext context) {     return MaterialApp(       title: 'Bidding App', 
+      theme: ThemeData(primarySwatch: Colors.blue),       home: const MaximumBid(), 
+    ); 
+  } 
+}  
+class MaximumBid extends StatefulWidget {   const MaximumBid({super.key}); 
+ 
+  @override 
+  State<MaximumBid> createState() => _MaximumBidState(); 
+}  
+class _MaximumBidState extends State<MaximumBid> {   int _bid = 0; 
+ 
+  void _increaseBid() {     setState(() {       _bid += 50; 
+    }); 
+  } 
+ 
+  @override 
+  Widget build(BuildContext context) {     return Scaffold(       appBar: AppBar( 
+        title: const Text('Bidding Page'), 
+      ), 
+      body: Center( 
+        child: Column( 
+          mainAxisAlignment: MainAxisAlignment.center,           children: [ 
+            Text( 
+              'Your Current Maximum Bid: \$$_bid',               style: const TextStyle(fontSize: 22, fontWeight: 
+FontWeight.bold),             ), 
+            const SizedBox(height: 20), 
+            ElevatedButton( 
+              onPressed: _increaseBid, 
+              child: const Text('Increase Bid by \$50'), 
+            ), 
+          ], 
+        ), 
+      ), 
+    ); 
+  } 
+} 
+
+Task 2: 
+ 
+
+import 'package:flutter/material.dart'; 
+ 
+void main() { 
+  runApp(const MyApp()); 
+}  
+class MyApp extends StatelessWidget {   const MyApp({super.key}); 
+ 
+  @override 
+  Widget build(BuildContext context) {     return MaterialApp(       title: 'Dart Basics Task', 
+      theme: ThemeData(primarySwatch: Colors.blue),       home: const RegistrationPage(), 
+    ); 
+  } 
+}  
+class RegistrationPage extends StatefulWidget {   const RegistrationPage({super.key}); 
+ 
+  @override 
+  State<RegistrationPage> createState() => _RegistrationPageState(); 
+}  
+class _RegistrationPageState extends State<RegistrationPage> {   final TextEditingController _nameController = TextEditingController();   final TextEditingController _ageController = TextEditingController();   final TextEditingController _numbersController = TextEditingController();  
+  String _result = ""; 
+ 
+  void _processData() { 
+    String name = _nameController.text; 
+    int age = int.tryParse(_ageController.text) ?? 0; 
+     if (age < 18) {       setState(() { 
+        _result = "Sorry $name, you are not eligible to register."; 
+      });       return; 
+    } 
+ 
+    // Split numbers entered by user (comma-separated) 
+    List<String> parts = _numbersController.text.split(",");     List<int> numbers = 
+    parts.map((e) => int.tryParse(e.trim()) ?? 0).toList(); 
+ 
+    if (numbers.isEmpty) {       setState(() { 
+        _result = "Please enter some numbers."; 
+      });       return; 
+    }  
+    int sumEven = numbers.where((n) => n % 2 == 0).fold(0, (a, b) => a + b); 
+
+    int sumOdd = numbers.where((n) => n % 2 != 0).fold(0, (a, b) => a + b);     int largest = numbers.reduce((a, b) => a > b ? a : b);     int smallest = numbers.reduce((a, b) => a < b ? a : b); 
+     setState(() { 
+      _result = """ 
+Results: 
+Sum of even numbers: $sumEven 
+Sum of odd numbers: $sumOdd 
+Largest number: $largest 
+Smallest number: $smallest 
+"""; 
+    }); 
+  } 
+ 
+  @override 
+  Widget build(BuildContext context) {     return Scaffold( 
+      appBar: AppBar(title: const Text("Registration & Numbers")),       body: Padding( 
+        padding: const EdgeInsets.all(16.0),         child: SingleChildScrollView(           child: Column(             children: [               TextField( 
+                controller: _nameController, 
+                decoration: const InputDecoration(labelText: "Enter your name"), 
+              ), 
+              TextField( 
+                controller: _ageController,                 keyboardType: TextInputType.number, 
+                decoration: const InputDecoration(labelText: "Enter your age"), 
+              ), 
+              TextField( 
+                controller: _numbersController,                 decoration: const InputDecoration( 
+                  labelText: "Enter numbers (comma separated)",                   hintText: "e.g. 10, 15, 20, 25", 
+                ),               ), 
+              const SizedBox(height: 20), 
+              ElevatedButton( 
+                onPressed: _processData,                 child: const Text("Submit"), 
+              ), 
+              const SizedBox(height: 20), 
+              Text(                 _result,                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold), 
+              ), 
+            ], 
+          ), 
+        ), 
+      ), 
+Task 3: 
+ 
+ 
+import 'package:flutter/material.dart'; 
+ 
+void main() { 
+  runApp(const MyApp()); 
+}  
+class MyApp extends StatelessWidget {   const MyApp({super.key}); 
+ 
+  @override 
+  Widget build(BuildContext context) {     return MaterialApp(       title: 'Number Pyramid', 
+      theme: ThemeData(primarySwatch: Colors.blue),       home: const PyramidPage(), 
+    ); 
+  } 
+}  
+class PyramidPage extends StatefulWidget { 
+
+  const PyramidPage({super.key}); 
+ 
+  @override 
+  State<PyramidPage> createState() => _PyramidPageState(); 
+}  
+class _PyramidPageState extends State<PyramidPage> { 
+  final TextEditingController _nController = TextEditingController();   String _pattern = ""; 
+ 
+  void _generatePattern() { 
+    int n = int.tryParse(_nController.text) ?? 0; 
+    StringBuffer buffer = StringBuffer(); 
+     for (int i = 1; i <= n; i++) {       for (int j = 1; j <= i; j++) {         buffer.write("$j "); 
+      } 
+      buffer.writeln(); // move to next line 
+    }  
+    setState(() { 
+      _pattern = buffer.toString(); 
+    }); 
+  } 
+ 
+  @override 
+  Widget build(BuildContext context) {     return Scaffold( 
+      appBar: AppBar(title: const Text("Number Pyramid")),       body: Padding( 
+        padding: const EdgeInsets.all(16.0),         child: Column( 
+          crossAxisAlignment: CrossAxisAlignment.start,           children: [             TextField( 
+              controller: _nController,               keyboardType: TextInputType.number,               decoration: const InputDecoration(                 labelText: "Enter a number (n)", 
+              ),             ), 
+            const SizedBox(height: 20), 
+            ElevatedButton( 
+              onPressed: _generatePattern, 
+              child: const Text("Generate Pyramid"), 
+            ), 
+            const SizedBox(height: 20), 
+            Text(               _pattern,               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold), 
+            ), 
+          ], 
+        ), 
+      ), 
+    ); 
+  } 
+} 
